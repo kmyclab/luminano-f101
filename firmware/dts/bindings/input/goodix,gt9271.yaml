@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+description: Goodix GT9271 capacitive touchscreen controller
+compatible: "goodix,gt9271"
+include: [i2c-device.yaml, touchscreen-common.yaml]
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    required: true
+    description: INT pin, also used to select the I2C address during reset.
+  reset-gpios:
+    type: phandle-array
+    required: true
+    description: Active-low reset pin.
+  screen-width:
+    required: true
+  screen-height:
+    required: true

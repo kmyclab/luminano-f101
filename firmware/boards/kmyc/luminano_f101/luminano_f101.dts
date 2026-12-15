@@ -1,0 +1,59 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <allwinner/sun252i_f101.dtsi>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	model = "LumiNano F101";
+	compatible = "kmyc,luminano-f101";
+
+	chosen {
+		zephyr,sram = &sram0;
+		zephyr,console = &uart1;
+		zephyr,shell-uart = &uart1;
+	};
+
+	aliases {
+		led0 = &user_led;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		/* V2.6: U1.8 -> R32 (1 kOhm) -> LED2 -> GND. */
+		user_led: led-0 {
+			gpios = <&gpiod 6 GPIO_ACTIVE_HIGH>;
+			label = "USR";
+		};
+	};
+};
+
+&pio {
+	uart1_default: uart1-default {
+		group1 {
+			pinmux = <ALLWINNER_PINMUX(ALLWINNER_PIO_PB, 0, 4)>,
+				 <ALLWINNER_PINMUX(ALLWINNER_PIO_PB, 1, 4)>;
+		};
+	};
+};
+
+/* The two touch connectors share I2C1. Leave it disabled without a touch shield. */
+kmyc_touch_bus: &i2c1 {
+	status = "disabled";
+};
+
+&uart1 {
+	pinctrl-0 = <&uart1_default>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+
+/* UART4 TX would claim PD6, which is wired to USR on this board. */
+&uart4 {
+	status = "disabled";
+};

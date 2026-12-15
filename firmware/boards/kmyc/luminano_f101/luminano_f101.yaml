@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+identifier: luminano_f101
+name: LumiNano F101
+vendor: kmyc
+type: mcu
+arch: riscv
+ram: 16384
+# U7 is a 128 Mbit SPI NOR. The current RAM target has no flash runner.
+flash: 16384
+toolchain:
+  - cross-compile
+supported:
+  - serial
+  - gpio

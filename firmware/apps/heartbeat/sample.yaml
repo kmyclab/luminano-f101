@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+sample:
+  name: LumiNano user LED heartbeat
+tests:
+  sample.luminano.heartbeat:
+    platform_allow: luminano_f101
+    depends_on: gpio
+    tags: gpio
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - "USR ON"
+        - "USR OFF"
+        - "USR ON"

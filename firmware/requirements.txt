@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Host tools for the Zephyr samples, image checks and Twister discovery.
+west==1.5.0
+pyelftools>=0.29
+PyYAML>=6.0
+pykwalify
+packaging
+canopen
+progress
+patool>=2
+psutil>=5.6.6
+pylink-square
+pyserial
+requests>=2.32
+semver
+tqdm>=4.67.1
+anytree
+intelhex
+colorama
+tabulate
+ply
+natsort
+junitparser
+pytest
+mock

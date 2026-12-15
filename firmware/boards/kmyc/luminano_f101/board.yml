@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+board:
+  name: luminano_f101
+  full_name: LumiNano F101
+  vendor: kmyc
+  socs:
+    - name: sun252i_f101

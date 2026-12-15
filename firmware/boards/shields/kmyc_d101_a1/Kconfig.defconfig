@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+if SHIELD_KMYC_D101_A1
+
+config PWM
+	default y
+
+config HEAP_MEM_POOL_SIZE
+	default 262144
+
+endif

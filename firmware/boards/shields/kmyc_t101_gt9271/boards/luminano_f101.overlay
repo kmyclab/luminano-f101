@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+#include <zephyr/dt-bindings/i2c/i2c.h>
+
+&pio {
+	t101_i2c: t101-i2c {
+		group1 {
+			pinmux = <ALLWINNER_PINMUX(ALLWINNER_PIO_PD, 0, 4)>,
+				 <ALLWINNER_PINMUX(ALLWINNER_PIO_PD, 1, 4)>;
+			bias-pull-up;
+		};
+	};
+};
+
+&i2c1 {
+	clock-frequency = <I2C_BITRATE_FAST>;
+	pinctrl-0 = <&t101_i2c>;
+	pinctrl-names = "default";
+};
+
+&t101_touch {
+	irq-gpios = <&gpiod 2 GPIO_ACTIVE_LOW>;
+	reset-gpios = <&gpiod 3 GPIO_ACTIVE_LOW>;
+};

@@ -1,0 +1,30 @@
+# Local west workspace and host environment
+/.deps/
+/.west/
+/.venv/
+/tmp/
+/firmware/build*/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+*.tmp
+*.swp
+.vscode/
+.idea/
+.env
+
+# Board data, generated firmware and local readbacks
+/hardware/
+/flash-backups/
+/bootloader/images/
+*.epro2
+*.epru
+*.img
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.7z
+*.zip

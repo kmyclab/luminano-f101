@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+manifest:
+  self:
+    path: firmware
+  projects:
+    # YuzukiHD zephyr-v4.2.2-f101, pinned for reproducible bring-up.
+    - name: zephyr
+      url: https://github.com/YuzukiHD/zephyr
+      revision: 42bf766fab8ed26927ef0965989dfe680af66157
+      path: .deps/zephyr
+      west-commands: scripts/west-commands.yml
+    # Match the LVGL revision selected by the pinned Zephyr tree.
+    - name: lvgl
+      url: https://github.com/zephyrproject-rtos/lvgl
+      revision: b03edc8e6282a963cd312cd0b409eb5ce263ea75
+      path: .deps/lvgl

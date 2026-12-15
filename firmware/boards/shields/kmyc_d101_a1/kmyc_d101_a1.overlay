@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+#include <zephyr/dt-bindings/display/sunxi-display.h>
+
+/ {
+	d101_panel: panel-dsi {
+		compatible = "panel-dsi";
+		width = <800>;
+		height = <1280>;
+		width-mm = <135>;
+		height-mm = <217>;
+		data-lanes = <0 1 2 3>;
+		mipi-dsi-format = "rgb888";
+		mode-flags = <(SUNXI_DSI_MODE_VIDEO | SUNXI_DSI_MODE_VIDEO_SYNC_PULSE |
+			       SUNXI_DSI_MODE_LPM)>;
+		enable-delay-ms = <120>;
+		disable-delay-ms = <100>;
+		exit-sequence = <SUNXI_CMD_DCS(20, 1, 0x28) SUNXI_CMD_DCS(120, 1, 0x10)>;
+
+		display-timings {
+			compatible = "zephyr,panel-timing";
+			clock-frequency = <71000000>;
+			hsync-len = <8>;
+			hback-porch = <48>;
+			hfront-porch = <52>;
+			vsync-len = <6>;
+			vback-porch = <16>;
+			vfront-porch = <15>;
+			hsync-active = <0>;
+			vsync-active = <0>;
+			de-active = <0>;
+			pixelclk-active = <0>;
+		};
+	};
+};
+
+#include "ili9881c-4lane.dtsi"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+sample:
+  name: KMYC D101 A1 color bars
+tests:
+  sample.luminano.colorbars:
+    platform_allow: luminano_f101
+    extra_args: SHIELD=kmyc_d101_a1
+    tags: display
+    harness: console
+    harness_config:
+      type: one_line
+      regex:
+        - "Color bars ready: 800x1280 RGB565"

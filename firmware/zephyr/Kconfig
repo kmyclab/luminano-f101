@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config INPUT_GT9271
+	bool "Goodix GT9271 touchscreen"
+	default y
+	depends on INPUT && DT_HAS_GOODIX_GT9271_ENABLED
+	select I2C
+	select GPIO
+	select INPUT_TOUCH
+	help
+	  Read native touch reports and route one pointer to Zephyr Input.
+	  Preserve the sensor configuration stored in the touch controller.
+
+config LUMINANO_LVGL_PAGE_FLIP
+	bool "Present LVGL frames through the F101 RGB plane at vertical blank"
+	depends on SOC_SUN252I_F101 && LVGL && DISPLAY_SUNXI_RGB565
+	depends on LV_Z_BUFFER_ALLOC_STATIC && !LV_Z_DOUBLE_VDB && !LV_Z_FLUSH_THREAD
+	help
+	  Use the full-screen LVGL buffer and the initial display framebuffer as
+	  a pair. Only change the scanout address after LVGL finishes each frame.

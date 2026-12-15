@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SHIELD_KMYC_D101_A1
+	def_bool $(shields_list_contains,kmyc_d101_a1)

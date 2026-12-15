@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+name: luminano
+build:
+  cmake: zephyr
+  kconfig: zephyr/Kconfig
+  settings:
+    board_root: .
+    dts_root: .

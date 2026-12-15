@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/ {
+	chosen {
+		zephyr,touch = &t101_touch;
+	};
+
+	t101_pointer: lvgl-pointer {
+		compatible = "zephyr,lvgl-pointer-input";
+		input = <&t101_touch>;
+	};
+};
+
+/* The controller's native coordinate system is landscape. */
+&kmyc_touch_bus {
+	status = "okay";
+
+	t101_touch: touchscreen@5d {
+		compatible = "goodix,gt9271";
+		reg = <0x5d>;
+		screen-width = <1280>;
+		screen-height = <800>;
+		inverted-y;
+		swapped-x-y;
+	};
+};
