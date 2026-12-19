@@ -1,0 +1,4 @@
+[submodule "zephyr"]
+	path = zephyr
+	url = https://github.com/kmyclab/zephyr.git
+	branch = luminano-f101

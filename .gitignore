@@ -1,0 +1,28 @@
+# Local Zephyr workspace and builds
+/.west/
+/.venv/
+/.deps/
+/modules/
+/build*/
+/twister-out*/
+/firmware/build*/
+/bootloader/build*/
+/bootloader/images/
+__pycache__/
+*.log
+.vscode/
+.idea/
+.env
+
+# Private board files, readbacks and generated firmware
+/hardware/
+/flash-backups/
+*.epro2
+*.epru
+*.bin
+*.elf
+*.img
+*.hex
+*.map
+*.zip
+*.7z
