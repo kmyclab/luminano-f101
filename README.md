@@ -6,6 +6,19 @@
 本仓库放使用说明。`zephyr/` 是 Git 子模块，指向 [kmyclab/zephyr 的 luminano-f101 分支](https://github.com/kmyclab/zephyr/tree/luminano-f101)上的一个固定提交。
 板级支持、屏幕、触摸和示例配置都在这个 Fork 里。硬件细节见 [LumiNano F101 板级说明](https://github.com/kmyclab/zephyr/blob/luminano-f101/boards/kmyc/luminano_f101/doc/index.rst)。
 
+## 工程目录
+
+| 目录 | 用途 |
+| --- | --- |
+| [docs/board/](docs/board/README.md) | 两套 SDK 共用的板卡、屏幕与接口资料 |
+| `zephyr/` 和 [docs/zephyr/](docs/zephyr/README.md) | Zephyr Fork、示例及验证方法 |
+| `freertos/` 和 `docs/freertos/` | 预留给原厂 FreeRTOS SDK 和对应文档，当前未接入 |
+| `hardware/` | 嘉立创工程及硬件设计文件 |
+| `bootloader/` | 本地 SPI NOR 自启动打包工具与已验证镜像 |
+| `docs/taobao/` | 商品规格书 `specs/`、落地页 `landing-page/`、共用图片等素材 `assets/` |
+
+硬件源文件、原厂 SDK、打包工具、原始测试日志和淘宝工作文件保留在本地。公开仓库提供 Zephyr 子模块和已整理的说明。
+
 ## 连接硬件
 
 接排线前先断电。只跑 Blinky 时，接 J1 的 USB 数据线即可。
@@ -19,19 +32,21 @@
 
 ## 获取工程
 
+已配置好的本地工程可以直接[载入本机环境](docs/zephyr/README.md#本机已有环境)，跳过克隆与初始化。
+
 准备 Git、Python 3.11、CMake、Ninja 和支持 `xtheadcmo` 的 RV32 GCC。以下命令使用 PowerShell，交叉编译器以已加入 PATH 的 `riscv32-esp-elf-gcc` 15.2.0 为例。
 
 ```powershell
-git clone --recurse-submodules https://github.com/kmyclab/luminano-f101.git
-cd luminano-f101
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+git clone --recurse-submodules https://github.com/kmyclab/luminano-f101.git LumiNanoF101
+cd LumiNanoF101
+python -m venv .deps/env
+.\.deps\env\Scripts\Activate.ps1
 python -m pip install west==1.5.0 -r zephyr/scripts/requirements-base.txt
 west init -l zephyr
 west update lvgl
 ```
 
-在当前窗口设置工具链。以后新开 PowerShell 时，先在仓库根目录运行 `.\.venv\Scripts\Activate.ps1`，再执行下面两行。
+在当前窗口设置工具链。以后新开 PowerShell 时，先在仓库根目录运行 `.\.deps\env\Scripts\Activate.ps1`，再执行下面两行。
 
 ```powershell
 $env:ZEPHYR_TOOLCHAIN_VARIANT = 'cross-compile'

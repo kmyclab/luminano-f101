@@ -5,17 +5,19 @@
 /modules/
 /build*/
 /twister-out*/
-/firmware/build*/
-/bootloader/build*/
-/bootloader/images/
 __pycache__/
 *.log
 .vscode/
 .idea/
 .env
 
-# Private board files, readbacks and generated firmware
+# Local design files, vendor SDK, NOR tools and unpublished product materials
 /hardware/
+/freertos/
+/bootloader/
+/docs/zephyr/validation/
+/docs/freertos/
+/docs/taobao/
 /flash-backups/
 *.epro2
 *.epru
